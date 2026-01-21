@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mesaj Yönetimi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container inner">
+    <a class="brand" href="index.html"><span>Sağlıklı Yaşam</span></a>
+    <nav class="nav">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="beslenme.html">Beslenme</a>
+      <a href="egzersiz.html">Egzersiz</a>
+      <a href="iletisim.html">İletişim</a>
+      <a class="active" href="admin-mesajlar.html">Yönetim</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Gelen Mesajlar</h2>
+      <p class="desc">İletişim formundan gelen kayıtları görüntüleyip silebilirsiniz.</p>
+    </div>
+
+    <div class="card" style="padding:16px;">
+      <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <div class="muted">Toplam kayıtlar: <span id="count">0</span></div>
+        <button id="refreshBtn" class="btn btn-ghost" type="button">Yenile</button>
+      </div>
+
+      <div style="margin-top:12px; overflow:auto;">
+        <table class="table" style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:left; padding:10px;">ID</th>
+              <th style="text-align:left; padding:10px;">Ad Soyad</th>
+              <th style="text-align:left; padding:10px;">E-posta</th>
+              <th style="text-align:left; padding:10px;">Mesaj</th>
+              <th style="text-align:left; padding:10px;">Tarih</th>
+              <th style="text-align:left; padding:10px;">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <p id="status" class="muted" style="margin-top:10px;"></p>
+    </div>
+  </div>
+</section>
+
+<script src="js/admin-mesajlar.js"></script>
+</body>
+</html>

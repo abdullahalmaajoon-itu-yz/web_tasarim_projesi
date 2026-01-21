@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>İletişim | Sağlıklı Yaşam</title>
+
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container">
+    <h1 class="logo">Sağlıklı Yaşam</h1>
+  </div>
+</header>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="container">
+
+    <div class="contact-card">
+
+      <h2>İletişim</h2>
+      <p class="muted">
+        Görüş ve talepleriniz için bizimle iletişime geçebilirsiniz.
+      </p>
+
+     
+      <form id="iletisimForm" class="contact-form">
+
+        <input type="text" name="adsoyad" placeholder="Adınız ve Soyadınız" required>
+
+
+        <input type="email" name="email" placeholder="E-posta" required>
+
+       <textarea name="mesaj" placeholder="Mesajınızı buraya yazınız" rows="4" required></textarea>
+
+
+        <button type="submit" class="btn-primary">Gönder</button>
+
+        <p id="formMessage" class="form-message"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+
+<script src="/js/iletisim.js"></script>
+
+
+<script>
+document.getElementById("iletisimForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+
+  const data = {
+    adsoyad: formData.get("adsoyad"),
+    email: formData.get("email"),
+    mesaj: formData.get("mesaj")
+  };
+
+  const messageEl = document.getElementById("formMessage");
+  messageEl.textContent = "Gönderiliyor...";
+  messageEl.style.color = "#aaa";
+
+  try {
+    const response = await fetch("/iletisim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (response.ok) {
+      messageEl.textContent = "✔ Mesajınız alınmıştır. En kısa sürede dönüş yapılacaktır.";
+
+      messageEl.style.color = "#4caf50";
+      this.reset();
+    } else {
+      messageEl.textContent = "❌ Bir hata oluştu";
+      messageEl.style.color = "red";
+    }
+  } catch (err) {
+    messageEl.textContent = "❌ Sunucuya bağlanılamadı";
+    messageEl.style.color = "red";
+  }
+});
+</script>
+
+</body>
+</html>
